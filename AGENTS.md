@@ -47,3 +47,12 @@ No lint or typecheck scripts exist.
 - Zustand selector pattern used throughout — avoid destructuring the entire store in render.
 - `AppState` listener in `workout.tsx` controls which timer (`foreground` vs `background`) drives `tick()`.
 - `advanceIntervalWithOverflow` in `workoutStore.ts` handles fast-forward through intervals when background delta > one segment duration.
+
+## Must Observe Rules
+- Do not preserve backward compatibility.
+- Choose the simplest implementation that fully meets the current requirements.
+- Prefer established, well-maintained libraries over custom implementations.
+- Avoid premature abstraction: prefer simple concrete solutions until real patterns emerge.
+- Prefer composition over centralization: use small focused modules with explicit interfaces instead of centralized systems.
+- Keep responsibilities clear: keep modules focused and avoid mixing transport, orchestration, domain/workflow state, persistence, infrastructure.
+- Never skip verification: do not bypass required checks, tests, or quality gates.
